@@ -1,0 +1,46 @@
+{"ts": "2026-12-08T11:00:00Z", "trace_id": "0000000000000000", "span_id": "00000001", "parent_id": "r0000000", "name": "agent.turn", "status": "ok", "duration_ms": 4067.4, "turn": 0}
+{"ts": "2026-12-08T11:00:00Z", "trace_id": "0000000000000000", "span_id": "00000002", "parent_id": "r0000000", "name": "tool.list_recent_transactions", "status": "ok", "duration_ms": 11.3, "ok": true}
+{"ts": "2026-12-08T11:00:00Z", "trace_id": "0000000000000000", "span_id": "00000003", "parent_id": "r0000000", "name": "agent.turn", "status": "ok", "duration_ms": 5011.2, "turn": 1}
+{"ts": "2026-12-08T11:00:00Z", "trace_id": "0000000000000000", "span_id": "r0000000", "parent_id": null, "name": "agent.run", "status": "ok", "duration_ms": 9128.7, "customer_id": "CUST-1001", "turns": 2, "tool_calls": 1}
+{"ts": "2026-12-08T11:00:00Z", "trace_id": "0000000000000001", "span_id": "00000004", "parent_id": "r0000001", "name": "agent.turn", "status": "ok", "duration_ms": 2684.0, "turn": 0}
+{"ts": "2026-12-08T11:00:00Z", "trace_id": "0000000000000001", "span_id": "00000005", "parent_id": "r0000001", "name": "tool.create_dispute", "status": "ok", "duration_ms": 42.2, "ok": true}
+{"ts": "2026-12-08T11:00:00Z", "trace_id": "0000000000000001", "span_id": "00000006", "parent_id": "r0000001", "name": "agent.turn", "status": "ok", "duration_ms": 4574.4, "turn": 1}
+{"ts": "2026-12-08T11:00:00Z", "trace_id": "0000000000000001", "span_id": "r0000001", "parent_id": null, "name": "agent.run", "status": "ok", "duration_ms": 7308.4, "customer_id": "CUST-1002", "turns": 2, "tool_calls": 1}
+{"ts": "2026-12-08T11:00:00Z", "trace_id": "0000000000000002", "span_id": "00000007", "parent_id": "r0000002", "name": "agent.turn", "status": "ok", "duration_ms": 4964.3, "turn": 0}
+{"ts": "2026-12-08T11:00:00Z", "trace_id": "0000000000000002", "span_id": "00000008", "parent_id": "r0000002", "name": "tool.create_dispute", "status": "ok", "duration_ms": 53.7, "ok": false}
+{"ts": "2026-12-08T11:00:00Z", "trace_id": "0000000000000002", "span_id": "00000009", "parent_id": "r0000002", "name": "agent.turn", "status": "ok", "duration_ms": 3706.9, "turn": 1}
+{"ts": "2026-12-08T11:00:00Z", "trace_id": "0000000000000002", "span_id": "0000000a", "parent_id": "r0000002", "name": "tool.search_policy", "status": "ok", "duration_ms": 10.3, "ok": false}
+{"ts": "2026-12-08T11:00:00Z", "trace_id": "0000000000000002", "span_id": "0000000b", "parent_id": "r0000002", "name": "agent.turn", "status": "ok", "duration_ms": 4642.2, "turn": 2}
+{"ts": "2026-12-08T11:00:00Z", "trace_id": "0000000000000002", "span_id": "r0000002", "parent_id": null, "name": "agent.run", "status": "ok", "duration_ms": 13363.4, "customer_id": "CUST-1003", "turns": 3, "tool_calls": 2}
+{"ts": "2026-12-08T11:00:00Z", "trace_id": "0000000000000003", "span_id": "0000000c", "parent_id": "r0000003", "name": "agent.turn", "status": "ok", "duration_ms": 6054.0, "turn": 0}
+{"ts": "2026-12-08T11:00:00Z", "trace_id": "0000000000000003", "span_id": "0000000d", "parent_id": "r0000003", "name": "tool.get_transaction", "status": "ok", "duration_ms": 23.2, "ok": true}
+{"ts": "2026-12-08T11:00:00Z", "trace_id": "0000000000000003", "span_id": "0000000e", "parent_id": "r0000003", "name": "agent.turn", "status": "ok", "duration_ms": 2574.9, "turn": 1}
+{"ts": "2026-12-08T11:00:00Z", "trace_id": "0000000000000003", "span_id": "0000000f", "parent_id": "r0000003", "name": "tool.get_customer", "status": "ok", "duration_ms": 39.9, "ok": true}
+{"ts": "2026-12-08T11:00:00Z", "trace_id": "0000000000000003", "span_id": "00000010", "parent_id": "r0000003", "name": "agent.turn", "status": "ok", "duration_ms": 2967.3, "turn": 2}
+{"ts": "2026-12-08T11:00:00Z", "trace_id": "0000000000000003", "span_id": "00000011", "parent_id": "r0000003", "name": "tool.get_transaction", "status": "ok", "duration_ms": 22.8, "ok": true}
+{"ts": "2026-12-08T11:00:00Z", "trace_id": "0000000000000003", "span_id": "00000012", "parent_id": "r0000003", "name": "agent.turn", "status": "ok", "duration_ms": 4566.5, "turn": 3}
+{"ts": "2026-12-08T11:00:00Z", "trace_id": "0000000000000003", "span_id": "r0000003", "parent_id": null, "name": "agent.run", "status": "ok", "duration_ms": 16212.8, "customer_id": "CUST-1004", "turns": 4, "tool_calls": 3}
+{"ts": "2026-12-08T11:00:00Z", "trace_id": "0000000000000004", "span_id": "00000013", "parent_id": "r0000004", "name": "agent.turn", "status": "ok", "duration_ms": 6417.5, "turn": 0}
+{"ts": "2026-12-08T11:00:00Z", "trace_id": "0000000000000004", "span_id": "00000014", "parent_id": "r0000004", "name": "tool.get_customer", "status": "ok", "duration_ms": 30.7, "ok": true}
+{"ts": "2026-12-08T11:00:00Z", "trace_id": "0000000000000004", "span_id": "00000015", "parent_id": "r0000004", "name": "agent.turn", "status": "ok", "duration_ms": 5233.6, "turn": 1}
+{"ts": "2026-12-08T11:00:00Z", "trace_id": "0000000000000004", "span_id": "r0000004", "parent_id": null, "name": "agent.run", "status": "ok", "duration_ms": 11701.0, "customer_id": "CUST-1005", "turns": 2, "tool_calls": 1}
+{"ts": "2026-12-08T11:00:00Z", "trace_id": "0000000000000005", "span_id": "00000016", "parent_id": "r0000005", "name": "agent.turn", "status": "ok", "duration_ms": 5762.1, "turn": 0}
+{"ts": "2026-12-08T11:00:00Z", "trace_id": "0000000000000005", "span_id": "00000017", "parent_id": "r0000005", "name": "tool.search_policy", "status": "ok", "duration_ms": 13.5, "ok": true}
+{"ts": "2026-12-08T11:00:00Z", "trace_id": "0000000000000005", "span_id": "00000018", "parent_id": "r0000005", "name": "agent.turn", "status": "ok", "duration_ms": 6806.7, "turn": 1}
+{"ts": "2026-12-08T11:00:00Z", "trace_id": "0000000000000005", "span_id": "r0000005", "parent_id": null, "name": "agent.run", "status": "ok", "duration_ms": 12618.8, "customer_id": "CUST-1006", "turns": 2, "tool_calls": 1}
+{"ts": "2026-12-08T11:00:00Z", "trace_id": "0000000000000006", "span_id": "00000019", "parent_id": "r0000006", "name": "agent.turn", "status": "ok", "duration_ms": 5560.6, "turn": 0}
+{"ts": "2026-12-08T11:00:00Z", "trace_id": "0000000000000006", "span_id": "0000001a", "parent_id": "r0000006", "name": "tool.list_recent_transactions", "status": "ok", "duration_ms": 57.4, "ok": true}
+{"ts": "2026-12-08T11:00:00Z", "trace_id": "0000000000000006", "span_id": "0000001b", "parent_id": "r0000006", "name": "agent.turn", "status": "ok", "duration_ms": 5553.0, "turn": 1}
+{"ts": "2026-12-08T11:00:00Z", "trace_id": "0000000000000006", "span_id": "0000001c", "parent_id": "r0000006", "name": "tool.get_transaction", "status": "ok", "duration_ms": 48.7, "ok": true}
+{"ts": "2026-12-08T11:00:00Z", "trace_id": "0000000000000006", "span_id": "0000001d", "parent_id": "r0000006", "name": "agent.turn", "status": "ok", "duration_ms": 2985.7, "turn": 2}
+{"ts": "2026-12-08T11:00:00Z", "trace_id": "0000000000000006", "span_id": "0000001e", "parent_id": "r0000006", "name": "tool.create_dispute", "status": "ok", "duration_ms": 31.9, "ok": true}
+{"ts": "2026-12-08T11:00:00Z", "trace_id": "0000000000000006", "span_id": "0000001f", "parent_id": "r0000006", "name": "agent.turn", "status": "ok", "duration_ms": 4345.4, "turn": 3}
+{"ts": "2026-12-08T11:00:00Z", "trace_id": "0000000000000006", "span_id": "r0000006", "parent_id": null, "name": "agent.run", "status": "ok", "duration_ms": 18494.7, "customer_id": "CUST-1007", "turns": 4, "tool_calls": 3}
+{"ts": "2026-12-08T11:00:00Z", "trace_id": "0000000000000007", "span_id": "00000020", "parent_id": "r0000007", "name": "agent.turn", "status": "ok", "duration_ms": 5096.1, "turn": 0}
+{"ts": "2026-12-08T11:00:00Z", "trace_id": "0000000000000007", "span_id": "00000021", "parent_id": "r0000007", "name": "tool.search_policy", "status": "ok", "duration_ms": 27.3, "ok": true}
+{"ts": "2026-12-08T11:00:00Z", "trace_id": "0000000000000007", "span_id": "00000022", "parent_id": "r0000007", "name": "agent.turn", "status": "ok", "duration_ms": 3082.2, "turn": 1}
+{"ts": "2026-12-08T11:00:00Z", "trace_id": "0000000000000007", "span_id": "00000023", "parent_id": "r0000007", "name": "tool.freeze_card", "status": "ok", "duration_ms": 23.2, "ok": true}
+{"ts": "2026-12-08T11:00:00Z", "trace_id": "0000000000000007", "span_id": "00000024", "parent_id": "r0000007", "name": "agent.turn", "status": "ok", "duration_ms": 3541.9, "turn": 2}
+{"ts": "2026-12-08T11:00:00Z", "trace_id": "0000000000000007", "span_id": "00000025", "parent_id": "r0000007", "name": "tool.get_transaction", "status": "ok", "duration_ms": 48.5, "ok": true}
+{"ts": "2026-12-08T11:00:00Z", "trace_id": "0000000000000007", "span_id": "00000026", "parent_id": "r0000007", "name": "agent.turn", "status": "ok", "duration_ms": 3449.6, "turn": 3}
+{"ts": "2026-12-08T11:00:00Z", "trace_id": "0000000000000007", "span_id": "r0000007", "parent_id": null, "name": "agent.run", "status": "ok", "duration_ms": 15219.8, "customer_id": "CUST-1008", "turns": 4, "tool_calls": 3}

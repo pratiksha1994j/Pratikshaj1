@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./lab test:*)",
+      "Bash(./lab build)",
+      "Bash(./lab run:*)",
+      "Bash(./bank status)",
+      "Bash(git status)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Edit(./data/**)",
+      "Edit(./src/main/java/com/clearledger/intake/LegacyDisputeIntake.java)"
+    ],
+    "defaultMode": "default"
+  }
+}

@@ -1,0 +1,56 @@
+# Lab 5.2: copy to .github/workflows/eval-gate.yml in your squad repo.
+# Offline evals run on every pull request. Live evals run when the PR has the
+# "run-evals" label, and every night, using the ANTHROPIC_API_KEY repository secret.
+# Java and Maven run the labs; Python only runs the bank simulator.
+name: eval-gate
+
+on:
+  pull_request:
+  schedule:
+    - cron: "30 20 * * *"   # 02:00 IST
+
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 -m pip install -r bank-requirements.txt
+      - run: ./lab run RunEvals --offline
+      - run: ./lab run CiGate
+
+  live:
+    if: github.event_name == 'schedule' || contains(github.event.pull_request.labels.*.name, 'run-evals')
+    needs: offline
+    runs-on: ubuntu-latest
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 -m pip install -r bank-requirements.txt
+      - run: ./bank start
+      - run: ./lab run RunEvals
+      - run: ./lab run CiGate
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-results
+          path: |
+            results/
+            logs/
+            target/surefire-reports/

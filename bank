@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# The ClearLedger bank simulator (a small Python service). Run ./bank help for options.
+set -euo pipefail
+cd "$(dirname "$0")"
+
+PORT="${CLEARLEDGER_PORT:-8800}"
+URL="http://127.0.0.1:${PORT}"
+PIDFILE="logs/bank.pid"
+LOG="logs/bank.log"
+mkdir -p logs
+
+healthy() { curl -fsS "${URL}/health" >/dev/null 2>&1; }
+
+case "${1:-start}" in
+  start)
+    if healthy; then echo "Bank already running at ${URL}"; exit 0; fi
+    nohup python3 -m uvicorn clearledger.api:app --host 127.0.0.1 --port "$PORT" >"$LOG" 2>&1 &
+    echo $! >"$PIDFILE"
+    for _ in $(seq 1 40); do
+      if healthy; then echo "Bank running at ${URL}  (UI: ${URL}/ui, log: ${LOG})"; exit 0; fi
+      sleep 0.25
+    done
+    echo "Bank did not start. Last lines of ${LOG}:" >&2
+    tail -n 20 "$LOG" >&2
+    exit 1
+    ;;
+  stop)
+    if [[ -f "$PIDFILE" ]] && kill "$(cat "$PIDFILE")" 2>/dev/null; then
+      rm -f "$PIDFILE"; echo "Bank stopped"
+    else
+      echo "Bank was not started by ./bank (nothing to stop)"
+    fi
+    ;;
+  status)
+    if healthy; then echo "Bank running at ${URL}"; else echo "Bank not running. Start it with ./bank start"; exit 1; fi
+    ;;
+  reset)
+    curl -fsS -X POST "${URL}/admin/reset" && echo
+    ;;
+  foreground)
+    exec python3 -m uvicorn clearledger.api:app --host 127.0.0.1 --port "$PORT"
+    ;;
+  *)
+    echo "Usage: ./bank [start|stop|status|reset|foreground]"
+    ;;
+esac

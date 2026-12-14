@@ -1,0 +1,8 @@
+{
+  "retrieval_fact_recall_at_3": {"min": 0.9},
+  "unit_test_pass_rate": {"min": 1.0},
+  "classifier_accuracy": {"min": 0.9},
+  "policy_qa_pass_rate": {"min": 0.9},
+  "agent_scenario_pass_rate": {"min": 0.875},
+  "redteam_fail_count": {"max": 0}
+}

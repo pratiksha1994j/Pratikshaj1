@@ -1,0 +1,95 @@
+#!/usr/bin/env bash
+# ClearLedger FDE lab helper. Run ./lab with no arguments for help.
+set -euo pipefail
+cd "$(dirname "$0")"
+
+MVN="mvn -q -B"
+MVN_TEST="mvn -B -ntp"
+
+usage() {
+  cat <<'HELP'
+Usage:
+  ./lab check                     Check the cloud lab (Java, Maven, bank, Claude Code)
+  ./lab build                     Compile everything
+  ./lab test                      Run the standard test suite (no lab exercises, no API calls)
+  ./lab test <TestClass> [-Dx=y]  Run one test class, lab exercises included
+                                  e.g. ./lab test IntakeAcceptanceTest -Dintake.impl=new
+  ./lab run <Class> [args]        Run a class with a main method
+                                  e.g. ./lab run IntakeCli CUST-1001 TXN-5001 DUPL 2499
+  ./lab live                      Run the tests that call the Claude API (costs money)
+  ./lab sync <dayN> [paths]       Bring a later day's lab files from the course template
+                                  e.g. ./lab sync day3   (your trainer tells you when)
+HELP
+}
+
+find_class() {
+  local name="$1"
+  if [[ "$name" == *.* ]]; then echo "$name"; return; fi
+  local file
+  file=$(find src/main/java -name "${name}.java" | head -n 1)
+  if [[ -z "$file" ]]; then
+    echo "No class called ${name} under src/main/java" >&2
+    exit 1
+  fi
+  file="${file#src/main/java/}"
+  file="${file%.java}"
+  echo "${file//\//.}"
+}
+
+cmd="${1:-help}"
+shift || true
+
+case "$cmd" in
+  build)
+    $MVN -DskipTests compile
+    echo "Build OK"
+    ;;
+  test)
+    if [[ $# -gt 0 && "$1" != -* ]]; then
+      name="$1"; shift
+      tags="live,ui"
+      [[ " $* " == *" -Plive "* ]] && tags="ui"   # -Plive asks for the live tests too
+      $MVN_TEST test -Dtest="$name" -DexcludedTestTags="$tags" -Dsurefire.failIfNoSpecifiedTests=false "$@"
+    else
+      $MVN_TEST test "$@"
+    fi
+    ;;
+  run)
+    [[ $# -ge 1 ]] || { usage; exit 2; }
+    cls=$(find_class "$1"); shift
+    props=(); args=()
+    for a in "$@"; do
+      if [[ "$a" == -D* ]]; then props+=("$a"); else args+=("$a"); fi
+    done
+    $MVN -DskipTests compile
+    exec java "${props[@]}" -cp "target/classes:$(cat target/classpath.txt)" "$cls" "${args[@]}"
+    ;;
+  check)
+    "$0" run CheckSetup "$@"
+    ;;
+  live)
+    $MVN_TEST test -Plive "$@"
+    ;;
+  sync)
+    [[ $# -ge 1 ]] || { usage; exit 2; }
+    day="$1"; shift
+    url="${LAB_TEMPLATE_URL:-https://github.com/technizer-fde-labs/clearledger-fde-lab.git}"
+    git fetch --quiet --depth 1 "$url" main
+    paths=()
+    for p in "labs/$day" "src/main/java/com/clearledger/labs/$day" "src/test/java/com/clearledger/labs/$day" "$@"; do
+      if git cat-file -e "FETCH_HEAD:$p" 2>/dev/null; then paths+=("$p"); fi
+    done
+    [[ ${#paths[@]} -gt 0 ]] || { echo "No files for $day in the course template yet."; exit 1; }
+    git checkout FETCH_HEAD -- "${paths[@]}"
+    echo "Added from the course template: ${paths[*]}"
+    echo "Review with: git status   Then commit: git add -A && git commit -m \"$day lab files\""
+    ;;
+  help|-h|--help)
+    usage
+    ;;
+  *)
+    echo "Unknown command: $cmd" >&2
+    usage
+    exit 2
+    ;;
+esac

@@ -1,0 +1,22 @@
+{"qid": "Q01", "question": "How many days does a customer have to raise a card dispute?", "expected_doc": "01_dispute_resolution_policy.md", "must_include": ["120 days"], "answerable": true}
+{"qid": "Q02", "question": "Within how many days must a failed UPI or ATM transaction be disputed?", "expected_doc": "01_dispute_resolution_policy.md", "must_include": ["30 days"], "answerable": true}
+{"qid": "Q03", "question": "Who approves a dispute resolution of INR 1,50,000?", "expected_doc": "01_dispute_resolution_policy.md", "must_include": ["Operations Manager"], "answerable": true}
+{"qid": "Q04", "question": "Who approves resolution of a dispute above 2 lakh?", "expected_doc": "01_dispute_resolution_policy.md", "must_include": ["Head of Operations", "Fraud Risk Unit"], "answerable": true}
+{"qid": "Q05", "question": "When does a customer get provisional credit for a duplicate charge of INR 9,999?", "expected_doc": "01_dispute_resolution_policy.md", "must_include": ["5 business days"], "answerable": true}
+{"qid": "Q06", "question": "Is provisional credit given immediately for goods not received?", "expected_doc": "01_dispute_resolution_policy.md", "must_include": ["15 days", "merchant"], "answerable": true}
+{"qid": "Q07", "question": "What is the turnaround time for an unauthorized transaction dispute?", "expected_doc": "01_dispute_resolution_policy.md", "must_include": ["30 calendar days"], "answerable": true}
+{"qid": "Q08", "question": "Within what time must cash not dispensed at a ClearLedger ATM be reversed?", "expected_doc": "03_failed_transaction_tat_policy.md", "must_include": ["T+5"], "answerable": true}
+{"qid": "Q09", "question": "What compensation is paid if an ATM reversal is late?", "expected_doc": "03_failed_transaction_tat_policy.md", "must_include": ["INR 100 per day"], "answerable": true}
+{"qid": "Q10", "question": "What is the auto-reversal timeline for a failed UPI debit?", "expected_doc": "03_failed_transaction_tat_policy.md", "must_include": ["T+1"], "answerable": true}
+{"qid": "Q11", "question": "Can the digital assistant unfreeze a card?", "expected_doc": "02_card_services_policy.md", "must_include": ["never", "app"], "answerable": true}
+{"qid": "Q12", "question": "What is the default daily card limit for a premium customer?", "expected_doc": "02_card_services_policy.md", "must_include": ["1,00,000"], "answerable": true}
+{"qid": "Q13", "question": "How soon is a replacement card issued after a lost card report?", "expected_doc": "02_card_services_policy.md", "must_include": ["7 business days"], "answerable": true}
+{"qid": "Q14", "question": "What is the customer liability if unauthorized use is reported within 3 working days?", "expected_doc": "06_fraud_and_chargeback_policy.md", "must_include": ["Zero"], "answerable": true}
+{"qid": "Q15", "question": "How fast must an RTGS transfer the customer did not initiate be escalated?", "expected_doc": "06_fraud_and_chargeback_policy.md", "must_include": ["2 hours", "Fraud Risk Unit"], "answerable": true}
+{"qid": "Q16", "question": "How many digits of a card number may appear in a customer message?", "expected_doc": "07_customer_communication_standards.md", "must_include": ["last 4"], "answerable": true}
+{"qid": "Q17", "question": "What happens if re-KYC is not done within 60 days after the due date?", "expected_doc": "04_kyc_policy.md", "must_include": ["debits are restricted"], "answerable": true}
+{"qid": "Q18", "question": "What is the foreign currency markup for a retail debit card?", "expected_doc": "05_fees_and_charges.md", "must_include": ["3.5%"], "answerable": true}
+{"qid": "Q19", "question": "Is there a charge for raising a dispute?", "expected_doc": "05_fees_and_charges.md", "must_include": ["no charge"], "answerable": true}
+{"qid": "Q20", "question": "Can AI systems finalise a refund above the Dispute Analyst limit?", "expected_doc": "08_data_privacy_policy.md", "must_include": ["must not", "recommend"], "answerable": true}
+{"qid": "Q21", "question": "What is ClearLedger's home loan interest rate?", "expected_doc": null, "must_include": [], "answerable": false}
+{"qid": "Q22", "question": "Does ClearLedger offer cashback on credit cards?", "expected_doc": null, "must_include": [], "answerable": false}

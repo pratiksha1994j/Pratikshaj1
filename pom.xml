@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>com.clearledger</groupId>
+  <artifactId>clearledger-fde-lab</artifactId>
+  <version>2.0.0</version>
+  <name>ClearLedger FDE Lab (Java)</name>
+  <description>Lab codebase for the Synechron Forward Deployed Engineer program (Developers and Testers), Java edition</description>
+
+  <properties>
+    <maven.compiler.release>21</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <anthropic.version>3.21.0</anthropic.version>
+    <mcp.version>2.2.1</mcp.version>
+    <junit.version>5.11.4</junit.version>
+    <!-- Tags left out of a plain "mvn test": live (calls the Claude API, costs money: mvn test -Plive),
+         ui (Day 5 browser tests) and lab (lab exercises: ./lab test ClassName runs one). -->
+    <excludedTestTags>live,ui,lab</excludedTestTags>
+    <includedTestTags></includedTestTags>
+    <!-- Where tests write usage.jsonl and traces.jsonl. Offline tests use fake Claude replies, so they
+         stay out of logs/; the live profile writes to logs/ so Day 5 can report real cost. -->
+    <testLogDir>${project.build.directory}/test-logs</testLogDir>
+  </properties>
+
+  <dependencies>
+    <dependency>
+      <groupId>com.anthropic</groupId>
+      <artifactId>anthropic-java</artifactId>
+      <version>${anthropic.version}</version>
+    </dependency>
+    <dependency>
+      <!-- Day 4 MCP server (stdio). Brings Jackson 3 for its own JSON; the labs keep using Jackson 2. -->
+      <groupId>io.modelcontextprotocol.sdk</groupId>
+      <artifactId>mcp</artifactId>
+      <version>${mcp.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <version>${junit.version}</version>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <profiles>
+    <profile>
+      <id>live</id>
+      <properties>
+        <excludedTestTags>ui,lab</excludedTestTags>
+        <includedTestTags>live</includedTestTags>
+        <testLogDir>${project.basedir}/logs</testLogDir>
+      </properties>
+    </profile>
+  </profiles>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.13.0</version>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>3.5.2</version>
+        <configuration>
+          <excludedGroups>${excludedTestTags}</excludedGroups>
+          <groups>${includedTestTags}</groups>
+          <trimStackTrace>true</trimStackTrace>
+          <environmentVariables>
+            <CLEARLEDGER_LOG_DIR>${testLogDir}</CLEARLEDGER_LOG_DIR>
+          </environmentVariables>
+        </configuration>
+      </plugin>
+      <plugin>
+        <!-- Writes target/classpath.txt so ./lab can start a lab without Maven on every run -->
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-dependency-plugin</artifactId>
+        <version>3.8.1</version>
+        <executions>
+          <execution>
+            <id>write-classpath</id>
+            <phase>compile</phase>
+            <goals><goal>build-classpath</goal></goals>
+            <configuration>
+              <outputFile>${project.build.directory}/classpath.txt</outputFile>
+              <includeScope>runtime</includeScope>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+</project>

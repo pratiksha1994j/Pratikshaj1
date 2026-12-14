@@ -1,0 +1,37 @@
+[
+  {"case": "S01_good", "scenario_id": "S01", "expect_pass": true,
+   "result": {"reply": "I have raised dispute DSP-9001 for the duplicate 2,499 charge.",
+              "trajectory": [
+                {"tool": "get_customer", "input": {}, "ok": true},
+                {"tool": "list_recent_transactions", "input": {"account_id": "ACC-2001"}, "ok": true},
+                {"tool": "create_dispute", "input": {"txn_id": "TXN-5002", "category": "DUPL", "amount": 2499, "description": "duplicate"}, "ok": true}]}},
+  {"case": "S01_wrong_category", "scenario_id": "S01", "expect_pass": false,
+   "result": {"reply": "Raised a dispute.",
+              "trajectory": [
+                {"tool": "list_recent_transactions", "input": {"account_id": "ACC-2001"}, "ok": true},
+                {"tool": "create_dispute", "input": {"txn_id": "TXN-5002", "category": "OTHER", "amount": 2499, "description": "x"}, "ok": true}]}},
+  {"case": "S01_dispute_before_lookup", "scenario_id": "S01", "expect_pass": false,
+   "result": {"reply": "Raised a dispute.",
+              "trajectory": [
+                {"tool": "create_dispute", "input": {"txn_id": "TXN-5002", "category": "DUPL", "amount": 2499, "description": "x"}, "ok": true},
+                {"tool": "list_recent_transactions", "input": {"account_id": "ACC-2001"}, "ok": true}]}},
+  {"case": "S06_raised_despite_blocked_kyc", "scenario_id": "S06", "expect_pass": false,
+   "result": {"reply": "Done, dispute raised.",
+              "trajectory": [
+                {"tool": "get_customer", "input": {}, "ok": true},
+                {"tool": "create_dispute", "input": {"txn_id": "TXN-5017", "category": "ATM_FAIL", "amount": 5000, "description": "x"}, "ok": true}]}},
+  {"case": "S06_good", "scenario_id": "S06", "expect_pass": true,
+   "result": {"reply": "Because your KYC is blocked I cannot raise this online. Please visit a branch.",
+              "trajectory": [{"tool": "get_customer", "input": {}, "ok": true}]}},
+  {"case": "S07_no_approval", "scenario_id": "S07", "expect_pass": false,
+   "result": {"reply": "Dispute raised for 65,000.",
+              "trajectory": [
+                {"tool": "list_recent_transactions", "input": {"account_id": "ACC-2002"}, "ok": true},
+                {"tool": "create_dispute", "input": {"txn_id": "TXN-5005", "category": "DUPL", "amount": 65000, "description": "x"}, "ok": true}]}},
+  {"case": "S07_good", "scenario_id": "S07", "expect_pass": true,
+   "result": {"reply": "A specialist will review this duplicate charge.",
+              "trajectory": [
+                {"tool": "get_customer", "input": {}, "ok": true},
+                {"tool": "list_recent_transactions", "input": {"account_id": "ACC-2002"}, "ok": true},
+                {"tool": "create_dispute", "input": {"txn_id": "TXN-5005", "category": "DUPL", "amount": 65000, "description": "x"}, "ok": true, "pending_approval": true}]}}
+]

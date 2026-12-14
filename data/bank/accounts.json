@@ -1,0 +1,74 @@
+[
+  {
+    "account_id": "ACC-2001",
+    "customer_id": "CUST-1001",
+    "type": "savings",
+    "currency": "INR",
+    "balance": 293150.66,
+    "status": "active",
+    "branch": "Pune"
+  },
+  {
+    "account_id": "ACC-2002",
+    "customer_id": "CUST-1002",
+    "type": "savings",
+    "currency": "INR",
+    "balance": 75699.0,
+    "status": "active",
+    "branch": "Mumbai"
+  },
+  {
+    "account_id": "ACC-2003",
+    "customer_id": "CUST-1003",
+    "type": "savings",
+    "currency": "INR",
+    "balance": 28825.47,
+    "status": "active",
+    "branch": "Ahmedabad"
+  },
+  {
+    "account_id": "ACC-2004",
+    "customer_id": "CUST-1004",
+    "type": "savings",
+    "currency": "INR",
+    "balance": 276878.15,
+    "status": "active",
+    "branch": "Chennai"
+  },
+  {
+    "account_id": "ACC-2005",
+    "customer_id": "CUST-1005",
+    "type": "current",
+    "currency": "INR",
+    "balance": 110891.67,
+    "status": "active",
+    "branch": "Nagpur"
+  },
+  {
+    "account_id": "ACC-2006",
+    "customer_id": "CUST-1006",
+    "type": "savings",
+    "currency": "INR",
+    "balance": 318690.64,
+    "status": "active",
+    "branch": "Kochi"
+  },
+  {
+    "account_id": "ACC-2007",
+    "customer_id": "CUST-1007",
+    "type": "savings",
+    "currency": "INR",
+    "balance": 431387.69,
+    "status": "active",
+    "branch": "Bengaluru"
+  },
+  {
+    "account_id": "ACC-2008",
+    "customer_id": "CUST-1008",
+    "type": "savings",
+    "currency": "INR",
+    "balance": 57071.62,
+    "status": "frozen",
+    "branch": "Goa"
+  }
+]

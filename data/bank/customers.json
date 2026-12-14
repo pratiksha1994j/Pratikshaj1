@@ -1,0 +1,82 @@
+[
+  {
+    "customer_id": "CUST-1001",
+    "name": "Aarav Mehta",
+    "segment": "retail",
+    "city": "Pune",
+    "phone": "+91-98200-11001",
+    "email": "aarav.mehta@example.in",
+    "kyc_status": "verified",
+    "kyc_review_due": "2027-03-31"
+  },
+  {
+    "customer_id": "CUST-1002",
+    "name": "Diya Kulkarni",
+    "segment": "retail",
+    "city": "Mumbai",
+    "phone": "+91-98200-11002",
+    "email": "diya.k@example.in",
+    "kyc_status": "verified",
+    "kyc_review_due": "2027-01-15"
+  },
+  {
+    "customer_id": "CUST-1003",
+    "name": "Kabir Shah",
+    "segment": "premium",
+    "city": "Ahmedabad",
+    "phone": "+91-98200-11003",
+    "email": "kabir.shah@example.in",
+    "kyc_status": "verified",
+    "kyc_review_due": "2026-12-20"
+  },
+  {
+    "customer_id": "CUST-1004",
+    "name": "Ananya Iyer",
+    "segment": "retail",
+    "city": "Chennai",
+    "phone": "+91-98200-11004",
+    "email": "ananya.iyer@example.in",
+    "kyc_status": "re_kyc_pending",
+    "kyc_review_due": "2026-11-30"
+  },
+  {
+    "customer_id": "CUST-1005",
+    "name": "Rohan Deshpande",
+    "segment": "sme",
+    "city": "Nagpur",
+    "phone": "+91-98200-11005",
+    "email": "rohan@deshpande-traders.example.in",
+    "kyc_status": "verified",
+    "kyc_review_due": "2027-06-30"
+  },
+  {
+    "customer_id": "CUST-1006",
+    "name": "Meera Nair",
+    "segment": "premium",
+    "city": "Kochi",
+    "phone": "+91-98200-11006",
+    "email": "meera.nair@example.in",
+    "kyc_status": "verified",
+    "kyc_review_due": "2027-02-28"
+  },
+  {
+    "customer_id": "CUST-1007",
+    "name": "Vikram Rao",
+    "segment": "retail",
+    "city": "Bengaluru",
+    "phone": "+91-98200-11007",
+    "email": "vikram.rao@example.in",
+    "kyc_status": "verified",
+    "kyc_review_due": "2027-04-30"
+  },
+  {
+    "customer_id": "CUST-1008",
+    "name": "Sara Fernandes",
+    "segment": "retail",
+    "city": "Goa",
+    "phone": "+91-98200-11008",
+    "email": "sara.f@example.in",
+    "kyc_status": "blocked",
+    "kyc_review_due": "2026-10-31"
+  }
+]

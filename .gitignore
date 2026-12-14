@@ -1,0 +1,13 @@
+.env
+target/
+logs/*.jsonl
+logs/*.log
+logs/*.pid
+results/*.json
+!results/eval_summary.sample.json
+results/*.txt
+__pycache__/
+.venv/
+.idea/
+*.iml
+.claude/settings.local.json

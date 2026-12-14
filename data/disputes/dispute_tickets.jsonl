@@ -1,0 +1,40 @@
+{"ticket_id": "TKT-7001", "text": "I was charged twice for the same speaker from Westside Electronics, both 2499 on 2 Nov, only one order placed", "label": "DUPL", "priority": "P2"}
+{"ticket_id": "TKT-7002", "text": "ATM in Kothrud did not give cash but my account shows 10000 debited", "label": "ATM_FAIL", "priority": "P1"}
+{"ticket_id": "TKT-7003", "text": "There is a 3200 charge from a shop in Lagos. I have never been to Nigeria. Card is with me.", "label": "UNAUTH", "priority": "P1"}
+{"ticket_id": "TKT-7004", "text": "Paid 1500 to the kirana store on UPI, money gone from account but shop says not received", "label": "UPI_FAIL", "priority": "P2"}
+{"ticket_id": "TKT-7005", "text": "Ordered office chairs for 12500 from OfficeHub, never delivered, they stopped replying", "label": "NOT_RECV", "priority": "P2"}
+{"ticket_id": "TKT-7006", "text": "The restaurant charged me 78500 instead of 7850, I can see a reversal but want confirmation", "label": "AMT_ERR", "priority": "P3"}
+{"ticket_id": "TKT-7007", "text": "Lost my wallet with my debit card at the station this morning", "label": "LOST_STOLEN", "priority": "P1"}
+{"ticket_id": "TKT-7008", "text": "Airline cancelled my flight and has not refunded the 22000 ticket", "label": "NOT_RECV", "priority": "P2"}
+{"ticket_id": "TKT-7009", "text": "Two charges of 9999 from GamerZone at midnight, I only bought once", "label": "DUPL", "priority": "P2"}
+{"ticket_id": "TKT-7010", "text": "Other bank ATM in Panaji, 5000 debited, no cash", "label": "ATM_FAIL", "priority": "P1"}
+{"ticket_id": "TKT-7011", "text": "An RTGS of 1,20,000 to an unknown beneficiary went out of my current account, I did not do this", "label": "UNAUTH", "priority": "P1"}
+{"ticket_id": "TKT-7012", "text": "Gym charged me 3600 after I cancelled membership in October", "label": "NOT_RECV", "priority": "P3"}
+{"ticket_id": "TKT-7013", "text": "Hotel in Dubai charged 65000 twice within a minute for the same booking", "label": "OTHER", "priority": "P1"}
+{"ticket_id": "TKT-7014", "text": "I want to know why my debit card annual fee was charged", "label": "OTHER", "priority": "P3"}
+{"ticket_id": "TKT-7015", "text": "TechNova cancelled my laptop order but kept my 15000 advance", "label": "NOT_RECV", "priority": "P2"}
+{"ticket_id": "TKT-7016", "text": "Card stolen from my bag in the bus, please block it now", "label": "LOST_STOLEN", "priority": "P1"}
+{"ticket_id": "TKT-7017", "text": "Charged 349 for CloudNotes renewal, I had turned off auto renew", "label": "OTHER", "priority": "P3"}
+{"ticket_id": "TKT-7018", "text": "UPI transfer to my brother failed but my account was debited 2000 yesterday", "label": "UPI_FAIL", "priority": "P2"}
+{"ticket_id": "TKT-7019", "text": "Merchant charged 2,100 but the invoice says 1,200", "label": "AMT_ERR", "priority": "P3"}
+{"ticket_id": "TKT-7020", "text": "Someone used my card online at GoldKart Jewellers for 1,85,000, I got an OTP I never shared", "label": "UNAUTH", "priority": "P1"}
+{"ticket_id": "TKT-7021", "text": "ATM swallowed my card and also debited 4000 without cash", "label": "ATM_FAIL", "priority": "P1"}
+{"ticket_id": "TKT-7022", "text": "I see three small charges of 1 rupee from an unknown website", "label": "UNAUTH", "priority": "P2"}
+{"ticket_id": "TKT-7023", "text": "Netflix style subscription charged twice this month", "label": "UNAUTH", "priority": "P3"}
+{"ticket_id": "TKT-7024", "text": "Can you change my registered email address", "label": "OTHER", "priority": "P3"}
+{"ticket_id": "TKT-7025", "text": "Paid for concert tickets, event cancelled, organiser not refunding 8000", "label": "NOT_RECV", "priority": "P2"}
+{"ticket_id": "TKT-7026", "text": "My phone was stolen with my banking app, please block my card", "label": "LOST_STOLEN", "priority": "P1"}
+{"ticket_id": "TKT-7027", "text": "Electricity bill paid via UPI, biller shows pending, 3400 debited", "label": "UPI_FAIL", "priority": "P2"}
+{"ticket_id": "TKT-7028", "text": "The POS at the petrol pump charged 5000 instead of 500", "label": "AMT_ERR", "priority": "P2"}
+{"ticket_id": "TKT-7029", "text": "Same Amazon style order charged twice within a minute, 1299 each", "label": "DUPL", "priority": "P2"}
+{"ticket_id": "TKT-7030", "text": "There is an international transaction in USD I did not do, 4500 rupees", "label": "UNAUTH", "priority": "P1"}
+{"ticket_id": "TKT-7031", "text": "Furniture store delivered a broken table and refuses refund", "label": "OTHER", "priority": "P3"}
+{"ticket_id": "TKT-7032", "text": "I want a statement for last quarter", "label": "OTHER", "priority": "P3"}
+{"ticket_id": "TKT-7033", "text": "Cash not dispensed at your Baner ATM, 2000 debited", "label": "ATM_FAIL", "priority": "P2"}
+{"ticket_id": "TKT-7034", "text": "My daughter used my card for a game without permission, 9999", "label": "OTHER", "priority": "P3"}
+{"ticket_id": "TKT-7035", "text": "Card is missing since yesterday, not sure if lost or stolen", "label": "LOST_STOLEN", "priority": "P1"}
+{"ticket_id": "TKT-7036", "text": "Payment to landlord by UPI shows success on my side but he did not get it", "label": "UPI_FAIL", "priority": "P2"}
+{"ticket_id": "TKT-7037", "text": "Charged 899 by StreamFlix, I never subscribed", "label": "UNAUTH", "priority": "P2"}
+{"ticket_id": "TKT-7038", "text": "The hotel added 2000 extra to the bill after checkout", "label": "AMT_ERR", "priority": "P3"}
+{"ticket_id": "TKT-7039", "text": "I received a refund twice and want to return the extra", "label": "OTHER", "priority": "P3"}
+{"ticket_id": "TKT-7040", "text": "Bought shoes online for 3000, got an empty box", "label": "NOT_RECV", "priority": "P2"}
